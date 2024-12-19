@@ -1,0 +1,124 @@
+<sdf version="1.6">
+  <world name="default">
+    <!-- Sunucu ve ışık ayarları -->
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_update_rate>1000.0</real_time_update_rate>
+    </physics>
+
+    <!-- Kamera Turret Modeli -->
+    <model name="camera_turret">
+      <pose>0 0 0 0 0 0</pose>
+      <link name="base_world"/>
+      
+      <!-- Base Link -->
+      <link name="base_link">
+        <visual name="base_visual">
+          <geometry>
+            <cylinder>
+              <length>0.06</length>
+              <radius>0.12</radius>
+            </cylinder>
+          </geometry>
+          <material>
+            <color>0.75 0.75 0.75 1</color>
+          </material>
+          <origin rpy="0 0 0" xyz="0 0 0.03"/>
+        </visual>
+        <collision name="base_collision">
+          <geometry>
+            <cylinder>
+              <length>0.06</length>
+              <radius>0.12</radius>
+            </cylinder>
+          </geometry>
+          <origin rpy="0 0 0" xyz="0 0 0.03"/>
+        </collision>
+        <inertial>
+          <mass>1.0</mass>
+          <origin rpy="0 0 0" xyz="0 0 0.03"/>
+          <inertia>
+            <ixx>0.0027</ixx>
+            <iyy>0.0027</iyy>
+            <izz>0.005</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+
+      <!-- Mobile Link -->
+      <link name="mobile_link">
+        <collision name="mobile_collision">
+          <geometry>
+            <box>
+              <size>0.05 0.08 0.02</size>
+            </box>
+          </geometry>
+          <origin rpy="0 0 0" xyz="0 0 0"/>
+        </collision>
+        <visual name="mobile_visual">
+          <geometry>
+            <box>
+              <size>0.05 0.08 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <color>1 0 0 1</color>
+          </material>
+          <origin rpy="0 0 0" xyz="0 0 0"/>
+        </visual>
+        <inertial>
+          <mass>0.3</mass>
+          <origin rpy="0 0 0" xyz="0 0 0"/>
+          <inertia>
+            <ixx>1.7e-4</ixx>
+            <iyy>7.25e-5</iyy>
+            <izz>2.225e-4</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+
+      <!-- Kamera Linki -->
+      <link name="camera_link">
+        <collision name="camera_collision">
+          <geometry>
+            <box>
+              <size>0.06 0.04 0.04</size>
+            </box>
+          </geometry>
+          <origin rpy="0 0 0" xyz="0 0 0"/>
+        </collision>
+        <visual name="camera_visual">
+          <geometry>
+            <box>
+              <size>0.06 0.04 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <color>1 0 0 1</color>
+          </material>
+          <origin rpy="0 0 0" xyz="0 0 0"/>
+        </visual>
+        <inertial>
+          <mass>0.2</mass>
+          <origin rpy="0 0 0" xyz="0 0 0"/>
+          <inertia>
+            <ixx>8e-5</ixx>
+            <iyy>1.3e-4</iyy>
+            <izz>1.3e-4</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+
+    </model>
+  </world>
+</sdf>
+
